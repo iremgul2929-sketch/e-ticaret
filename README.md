@@ -1,64 +1,77 @@
-# Nuxt Starter Template
+# E-Ticaret Final Projesi
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+[DummyJSON](https://dummyjson.com) API'sinden gelen ürünlerle çalışan bir e-ticaret sitesi. **Nuxt 4**, **Nuxt UI** ve **Pinia** ile hazırlandı.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+![Ürünler sayfası](docs/urunler.jpg)
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## Özellikler
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
+- **Ürün listesi:** 194 ürün, her sayfada 12 ürün olacak şekilde sayfalı gösterilir.
+- **Arama:** Ürün adına göre arama yapılabilir.
+- **Kategoriler:** Üst menüdeki açılır listeden 24 kategoriye ulaşılır.
+- **Ürün detayı:** Ürün resim galerisi, açıklama, puan ve kullanıcı yorumları gösterilir.
+- **Sepet:** Ürün eklenebilir, adedi artırılıp azaltılabilir, ürün silinebilir; toplam fiyat hesaplanır. Üst menüdeki sepet simgesinde ürün sayısı görünür.
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
+## Sayfalar
 
-## Quick Start
+| Adres | Sayfa |
+| --- | --- |
+| `/` | Ana sayfa |
+| `/urunler` | Tüm ürünler, arama ve sayfalama |
+| `/kategori/:cat` | Seçilen kategorideki ürünler |
+| `/urun/:id` | Ürün detayı ve yorumlar |
+| `/sepet` | Sepet |
 
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
+## Kullanılan Teknolojiler
+
+- [Nuxt 4](https://nuxt.com) (Vue 3)
+- [Nuxt UI](https://ui.nuxt.com) ve Tailwind CSS 4
+- [Pinia](https://pinia.vuejs.org): sepet verisini tutar (`app/stores/cart.js`)
+- [DummyJSON](https://dummyjson.com): ürün ve kategori verileri
+
+## Proje Yapısı
+
+```
+app/
+├── layouts/default.vue    # Üst menü, kategori listesi ve sepet sayacı
+├── pages/
+│   ├── index.vue          # Ana sayfa
+│   ├── urunler.vue        # Ürün listesi, arama ve sayfalama
+│   ├── kategori/[cat].vue # Kategori sayfası
+│   ├── urun/[id].vue      # Ürün detay sayfası
+│   └── sepet.vue          # Sepet sayfası
+└── stores/cart.js         # Sepet (Pinia store)
 ```
 
-## Deploy your own
+## Kurulum ve Çalıştırma
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+Bilgisayarda [Node.js](https://nodejs.org) kurulu olmalıdır.
 
-## Setup
-
-Make sure to install the dependencies:
+Bağımlılıkları kurun:
 
 ```bash
-pnpm install
+npm install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Geliştirme sunucusunu başlatın:
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
-## Production
+Ardından tarayıcıda `http://localhost:3000` adresini açın.
 
-Build the application for production:
+Projenin yayına hazır sürümünü (production build) oluşturmak ve önizlemek için:
 
 ```bash
-pnpm build
+npm run build
+npm run preview
 ```
 
-Locally preview production build:
+## Not
 
-```bash
-pnpm preview
-```
+Sepet tarayıcının belleğinde tutulur, bu yüzden sayfa yenilendiğinde sıfırlanır.
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Hazırlayan
 
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+İrem Gül
